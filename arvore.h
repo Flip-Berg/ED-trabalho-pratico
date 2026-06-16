@@ -28,7 +28,7 @@ void listarLivrosPosOrdem(Arvore *arvore);
 
 void contagemNo(Arvore *arvore);
 
-void emprestarLivro(Arvore *arvore, int codigo, char* nomeInicial);
+void emprestarLivro(Arvore *arvore, int codigo, char* nomeInicial, int verbose);
 
 void devolverLivro(Arvore *arvore, int codigo);
 

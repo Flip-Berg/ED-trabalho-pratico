@@ -25,10 +25,10 @@ void gerarArvorePreMontada(Arvore *arvore){
                                                                \
                                                         Gachiakuta Vol.01(código 4)
     */
-    emprestarLivro(arvore, 1, "jose");
-    emprestarLivro(arvore, 001, "alberto");
-    emprestarLivro(arvore, 2, "pneumoultramicroscopicosilicovulcanoconiotico");
-    emprestarLivro(arvore, 4, "L");
+    emprestarLivro(arvore, 1, "jose", false);
+    emprestarLivro(arvore, 001, "alberto", false);
+    emprestarLivro(arvore, 2, "pneumoultramicroscopicosilicovulcanoconiotico", false);
+    emprestarLivro(arvore, 4, "L", false);
 }
 
 void voltar(){
@@ -120,7 +120,7 @@ int main(){
                printf("Digite o código do livro desejado: ");
                scanf("%d", &codigo);
                limpar_buffer();
-               emprestarLivro(biblioteca, codigo, "");
+               emprestarLivro(biblioteca, codigo, "", true);
                voltar();
                break;
             }

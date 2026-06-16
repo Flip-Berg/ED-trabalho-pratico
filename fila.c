@@ -37,7 +37,6 @@ int enfileirarReserva(Fila *fila, Reserva reserva){ //enqueue
     fila->fim->proximo = novo;
     }
     fila->fim = novo;
-    printf("Reserva adicionada com sucesso.\n");
     limpar_buffer();
     return 0;
 }

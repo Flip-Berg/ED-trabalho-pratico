@@ -309,7 +309,7 @@ void mostrarAlturaArvore(Arvore *arvore){
     printf("altura da árvore: %d\n", arvore->raiz->altura);
 }
 
-void emprestarLivro(Arvore *arvore, int codigo, char* nomeInicial){
+void emprestarLivro(Arvore *arvore, int codigo, char* nomeInicial, int verbose){
     log_trace("emprestarLivro");
     NoArvore *noLivro = buscarNo(arvore->raiz, codigo);
     log_trace("buscarNo -> emprestarLivro");
@@ -322,7 +322,7 @@ void emprestarLivro(Arvore *arvore, int codigo, char* nomeInicial){
         printf("livro encontrado. digite seu nome: ");
         fgets(nome, sizeof(nome), stdin);
         nome[strcspn(nome, "\n")] = '\0';
-        printf("\nnome: %s\n", nome);
+        log_trace("\nnome: %s\n", nome);
     }else{
         strcpy(nome, nomeInicial);
     }
@@ -336,11 +336,14 @@ void emprestarLivro(Arvore *arvore, int codigo, char* nomeInicial){
         printf("gostaria de entrar na fila de reserva para o livro? [s/n]\n");
         fgets(resposta, sizeof(resposta), stdin);
         resposta[strcspn(resposta, "\n")] = '\0';
-            Reserva reserva;
-            strcpy(reserva.nomeUsuario, nome);
-            reserva.codigoLivro=codigo;
-            limpar_buffer();
-            int resultadoReserva = enfileirarReserva(noLivro->reservas, reserva);
+        Reserva reserva;
+        strcpy(reserva.nomeUsuario, nome);
+        reserva.codigoLivro=codigo;
+        limpar_buffer();
+        int resultadoReserva = enfileirarReserva(noLivro->reservas, reserva);
+        if (verbose==true){
+            printf("reserva do livro %s feita com sucesso", livro->titulo);
+        }
     }else{
         Emprestimo emprestimo;
         strcpy(emprestimo.nomeUsuario, nome);
@@ -349,6 +352,9 @@ void emprestarLivro(Arvore *arvore, int codigo, char* nomeInicial){
         strcpy(emprestimo.tituloLivro, livro->titulo);
         resultadoEmprestimo=inserirEmprestimo(noLivro->historico, emprestimo);
         log_debug("noLivro->historico->inicio: %p\n", (noLivro->historico)->inicio);
+        if (verbose==true){
+            printf("emprestimo do livro %s feito com sucesso", livro->titulo);
+        }
     }
 }
 
